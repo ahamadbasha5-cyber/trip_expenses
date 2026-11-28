@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends Expense Tracker</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <h1>💸 Friends Expense Tracker</h1>
+  <p>Shared spending, fair splits, zero awkward math.</p>
+</header>
+
+<main>
+  <section class="card wide">
+    <div class="head">
+      <h2>👯 Friends <span id="fCount" class="muted"></span></h2>
+      <button class="btn" id="addFriendBtn">+ Add friend</button>
+    </div>
+    <div id="friends" class="friends"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="mb">➕ Add expense</h2>
+    <form id="expForm">
+      <input id="eDesc" required maxlength="60" placeholder="Description (e.g. Dinner at Toit)">
+      <div class="row2">
+        <input id="eAmt" type="number" step="0.01" min="0.01" required placeholder="Amount ₹">
+        <input id="eDate" type="date" required>
+      </div>
+      <div class="row2">
+        <select id="ePaid" required></select>
+        <select id="eCat">
+          <option>Food</option><option>Travel</option><option>Shopping</option><option>Accommodation</option>
+          <option>Entertainment</option><option>Bills</option><option>Others</option>
+        </select>
+      </div>
+      <div class="seg">
+        <label><input type="radio" name="split" value="all" checked>Equal (all)</label>
+        <label><input type="radio" name="split" value="selected">Selected</label>
+        <label><input type="radio" name="split" value="custom">Custom</label>
+      </div>
+      <div id="selWrap" class="chips" hidden><div id="selList" class="chips"></div></div>
+      <div id="custWrap" hidden><div id="custList"></div></div>
+      <button class="btn full">Add expense</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="mb">🤝 Who owes whom</h2>
+    <div id="settle"></div>
+  </section>
+
+  <section class="card wide">
+    <div class="head">
+      <h2>🧾 Expenses</h2>
+      <div class="total" id="total">₹0.00</div>
+    </div>
+    <div id="expList"></div>
+  </section>
+
+  <section class="card wide">
+    <h2 class="mb">📊 Insights</h2>
+    <div class="charts">
+      <div class="cwrap"><canvas id="catChart"></canvas></div>
+      <div class="cwrap"><canvas id="barChart"></canvas></div>
+    </div>
+  </section>
+</main>
+
+<div id="fModal" class="modal">
+  <form id="fForm" class="mbox">
+    <div class="row mb"><h3 id="fTitle"></h3><button type="button" class="btn ghost" data-close>✕</button></div>
+    <input id="fName" required maxlength="24" placeholder="Friend's name">
+    <p class="muted">Pick a unique profile color</p>
+    <div id="swatches" class="swatches"></div>
+    <button class="btn full">Save</button>
+  </form>
+</div>
+
+<div id="hModal" class="modal">
+  <div class="mbox">
+    <div class="row mb"><h3 id="hTitle"></h3><button class="btn ghost" data-close>✕</button></div>
+    <div id="hBody"></div>
+  </div>
+</div>
+
+<!-- Firebase Compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!-- App -->
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
